@@ -1,0 +1,239 @@
+dialog:has(> article > .stories) {
+  width: min(1320px, 95vw);
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  article > button {
+    position: sticky;
+    top: 14px;
+    z-index: 3;
+    box-shadow: 0 2px 10px #13233e22;
+    background: #edf2fe;
+  }
+}
+.stories {
+  h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    letter-spacing: -0.06em;
+    margin: 12px 0;
+  }
+  small {
+    color: #375bc8;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    font-size: 11px;
+  }
+  p {
+    max-width: 640px;
+    color: #516281;
+    font-size: clamp(15px, 1.6vw, 18px);
+    margin: 12px 0 24px;
+  }
+  section {
+    border: 0;
+    padding-top: 16px;
+    margin: 36px 0;
+    color: inherit;
+  }
+  h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+    margin: 8px 0;
+    text-wrap: balance;
+  }
+  button {
+    float: none;
+  }
+  .secret {
+    padding: clamp(24px, 5vw, 54px);
+    border-radius: 24px;
+    color: white;
+    background:
+      radial-gradient(ellipse at 100% 100%, #374cb2, transparent 65%), #0a1634;
+    small {
+      color: #b6caff;
+    }
+    p {
+      color: #e1e9ff;
+      margin-bottom: 0;
+    }
+    h2 {
+      margin: 28px 0 16px;
+    }
+  }
+}
+.rail {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  overflow-x: auto;
+  background: #edf2fb;
+  border-radius: 22px;
+  padding: 20px;
+  scroll-padding: 20px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  div {
+    scroll-snap-align: start;
+    flex: 0 0 calc((100% - 32px) / 3);
+    height: auto;
+    padding: 0;
+
+    display: grid;
+    min-width: 0;
+    font: 500 13px Manrope;
+    color: #415474;
+    background: none;
+  }
+  img {
+    border-radius: clamp(16px, 2vw, 32px);
+    box-shadow: 0 5px 15px #101e4314;
+    transition: transform 0.25s;
+  }
+}
+@media (max-width: 680px) {
+  .rail div {
+    flex-basis: 76%;
+  }
+  .stories section {
+    margin: 24px 0;
+    padding-top: 24px;
+  }
+  .rail {
+    padding: 14px;
+    scroll-padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rail {
+    scroll-behavior: smooth;
+  }
+  @supports (animation-timeline: view()) {
+    .stories section {
+      animation: appear both linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 18%;
+    }
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rail {
+  cursor: grab;
+  user-select: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  div:has(.sheet) {
+    align-self: flex-end;
+  }
+  img.sheet {
+    border-radius: 20px;
+  }
+}
+@media (min-width: 1100px) {
+  .rail:has(div:nth-child(4)) div {
+    flex-basis: calc((100% - 48px) / 4);
+  }
+}
+.stories .review {
+  background: #edf2fb;
+  border-radius: 26px;
+  padding: clamp(24px, 4vw, 52px);
+  p {
+    margin-bottom: 0;
+  }
+}
+
+.rail video {
+  width: 100%;
+  display: block;
+  pointer-events: none;
+  mask: url("../assets/mobile/motion.png") center / 100% 100% no-repeat;
+  border-radius: 12% / 5.4%;
+}
+.stories .review,
+.stories .secret {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  align-items: center;
+  gap: 0 6%;
+}
+.review img {
+  border-radius: 20px;
+  display: block;
+}
+.stories .secret {
+  margin-bottom: 0;
+  padding-block: 36px 0;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  grid-template-rows: 1fr auto auto;
+  img {
+    grid-area: 1/2/4/3;
+    width: min(100%, 238px);
+    aspect-ratio: 1125 / 1624;
+    object-fit: cover;
+    object-position: top;
+    align-self: end;
+    justify-self: center;
+    display: block;
+    border-radius: 22px 22px 0 0;
+  }
+  small {
+    align-self: end;
+  }
+  p {
+    align-self: start;
+    padding-bottom: 64px;
+  }
+}
+@media (max-width: 740px) {
+  .stories .review,
+  .stories .secret {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    img {
+      grid-area: auto;
+      margin-top: 24px;
+      order: 2;
+    }
+  }
+  .stories .secret img {
+    justify-self: end;
+    width: min(80%, 205px);
+    margin-top: 0;
+  }
+}
+@media (max-width: 1000px) {
+  .stories .secret p {
+    padding-bottom: 28px;
+  }
+}
+.jump {
+  max-width: 100%;
+  width: min(230px, calc(100% - 48px));
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #edf2fe;
+  color: #142956;
+  font:
+    800 14px Manrope,
+    sans-serif;
+  cursor: pointer;
+  position: sticky;
+  top: 12px;
+  z-index: 2;
+}
+.jump ~ section {
+  scroll-margin-top: 65px;
+}
