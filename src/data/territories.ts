@@ -29,7 +29,7 @@ function area(
     blocks: sections.map((heading) => ({ heading })),
   };
 }
-export const territories = [
+const territoriesData = [
   area(
     "city",
     "Мобилка",
@@ -42,7 +42,7 @@ export const territories = [
   ),
   area(
     "port",
-    "УЗ",
+    "Устойчивое здоровье",
     "Устойчивое здоровье 2.0",
     [0.63, 0.19, 0.76],
     "#ff6847",
@@ -80,7 +80,7 @@ export const territories = [
   ),
   area(
     "award",
-    "Премия УЗЕ",
+    "Премия устойчивое здоровье",
     "Дизайн сайта премии",
     [0.62, -0.52, -0.59],
     "#dc5997",
@@ -89,3 +89,8 @@ export const territories = [
     "Результаты",
   ),
 ];
+
+const menuOrder = ["city", "port", "award", "lab", "home", "peak"];
+export const territories = menuOrder.map((id) =>
+  territoriesData.find((territory) => territory.id === id)!,
+);

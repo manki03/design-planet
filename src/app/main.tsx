@@ -2,12 +2,15 @@ import { Lab, Recap } from "../components/Year";
 import { AwardStories } from "../components/AwardStories";
 import { HealthStories } from "../components/HealthStories";
 import { MobileStories } from "../components/MobileStories";
+import { LifeStories } from "../components/LifeStories";
+import { Confetti } from "../components/Confetti";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/800.css";
 import { territories, type Territory } from "../data/territories";
 import s from "./style.module.scss";
+import evolutionImage from "../assets/design-evolution.png";
 const route = ["city", "award", "lab"].map((id) =>
   territories.findIndex((t) => t.id === id),
 );
@@ -39,6 +42,8 @@ function ModalContent({ item }: { item: Territory }) {
   if (item.id === "award") return <AwardStories />;
   if (item.id === "port") return <HealthStories />;
   if (item.id === "city") return <MobileStories />;
+  if (item.id === "home") return <LifeStories />;
+  if (item.id === "peak") return <DesignEvolution />;
   return (
     <>
       <small>DESIGN PLANET　/　2026</small>
@@ -62,17 +67,31 @@ function ModalContent({ item }: { item: Territory }) {
     </>
   );
 }
+function DesignEvolution() {
+  return (
+    <div className={s.evolution}>
+      <small>DESIGN PLANET　/　2026</small>
+      <h1>DESIGN EVOLUTION</h1>
+      <p>Как менялся подход к дизайну</p>
+      <img className={s.evolutionImage} src={evolutionImage} alt="Иллюстрация к разделу Design Evolution" />
+      <p>Пока пусто, я не успел.</p>
+    </div>
+  );
+}
 function TerritoryModal({
   index,
   open,
   close,
+  celebrate,
 }: {
   index: number;
   open: Select;
   close: () => void;
+  celebrate?: () => void;
 }) {
+  if (index === recap) return null;
   const step = route.indexOf(index);
-  const next = route[step + 1] ?? recap;
+  const next = index + 1;
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     ref.current?.showModal();
@@ -105,14 +124,12 @@ function TerritoryModal({
         ) : (
           <ModalContent item={territories[index]} />
         )}
-        {(step >= 0 || index === recap) && (
+        {index < recap && (
           <div className={s.actions}>
-            <button onClick={close}>К планете</button>
-            {index === recap ? (
-              <button onClick={() => open(route[0])}>С начала ↺</button>
-            ) : (
+            <button onClick={() => { if (territories[index]?.id === "peak") celebrate?.(); close(); }}>К планете</button>
+            {index < recap - 1 && (
               <button onClick={() => open(next)}>
-                {territories[next]?.title ?? "Итоги года"} →
+                {territories[next]?.title} →
               </button>
             )}
           </div>
@@ -154,9 +171,6 @@ function UIOverlay({
               {seen.has(i) && <em aria-label="Просмотрено">✓</em>}
             </button>
           ))}
-          <button className={s.summary} onClick={() => open(recap)}>
-            Итоги года ↗
-          </button>
         </nav>
       )}
       <footer>
@@ -187,6 +201,7 @@ function App() {
   const [active, set] = useState(-1),
     [menu, show] = useState(false),
     [status, state] = useState("loading");
+  const [celebrating, setCelebrating] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null),
     paused = useRef(false);
   paused.current = active >= 0 || menu;
@@ -194,6 +209,10 @@ function App() {
     show(false);
     if (i < recap) mark((prev) => new Set(prev).add(i));
     set(i);
+  }
+  function celebrate() {
+    setCelebrating(true);
+    window.setTimeout(() => setCelebrating(false), 2200);
   }
   useEffect(() => {
     let dispose: (() => void) | undefined;
@@ -239,8 +258,10 @@ function App() {
           index={active}
           open={open}
           close={() => set(-1)}
+          celebrate={celebrate}
         />
       )}
+      {celebrating && <Confetti />}
     </main>
   );
 }

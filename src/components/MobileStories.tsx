@@ -114,32 +114,6 @@ export function MobileStories() {
       <small>DESIGN PLANET　/　2026</small>
       <h1>Мобилка</h1>
       <p>{typography(intro)}</p>
-      <select
-        className={s.jump}
-        aria-label="Перейти к разделу"
-        value=""
-        onChange={(e) => {
-          const section =
-            e.currentTarget.parentElement?.querySelectorAll("section")[
-              Number(e.target.value)
-            ];
-          section?.focus({ preventScroll: true });
-          section?.scrollIntoView({ block: "start" });
-        }}
-      >
-        <option value="" disabled>
-          Перейти к разделу
-        </option>
-        {[
-          ...stories.map(([title]) => title),
-          "Дизайн-ревью",
-          "Закрытая концепция",
-        ].map((name, i) => (
-          <option key={name} value={i}>
-            {name}
-          </option>
-        ))}
-      </select>
       {stories.map(([title, text, ...frames], i) => (
         <section tabIndex={-1} key={title}>
           {i < 6 && <small>ПРОЕКТ　0{i + 1} / 06</small>}
